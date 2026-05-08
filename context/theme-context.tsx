@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useCallback,
+  useState,
   type ReactNode,
 } from 'react'
 import { useUIStore } from '@/store/ui-store'
@@ -28,17 +29,26 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const { theme, setTheme } = useUIStore()
 
-  const resolvedTheme: ResolvedTheme =
-    theme === 'system'
-      ? typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : theme
+  // Initialise to 'light' so server and client agree on first render.
+  // The effect below resolves the real value (including system preference)
+  // after mount, which is the standard pattern for SSR-safe theme switching.
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light')
 
   useEffect(() => {
-    const root = document.documentElement
-    root.setAttribute('data-theme', resolvedTheme)
+    if (theme === 'system') {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)')
+      setResolvedTheme(mq.matches ? 'dark' : 'light')
+      const handler = (e: MediaQueryListEvent) =>
+        setResolvedTheme(e.matches ? 'dark' : 'light')
+      mq.addEventListener('change', handler)
+      return () => mq.removeEventListener('change', handler)
+    } else {
+      setResolvedTheme(theme)
+    }
+  }, [theme])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', resolvedTheme)
   }, [resolvedTheme])
 
   const toggleTheme = useCallback(() => {
