@@ -1,40 +1,16 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { useItemsStore, selectFilteredItems } from '@/store/items-store'
+import { useEffect, useMemo } from 'react'
+import { useItemsStore } from '@/store/items-store'
 import { Card } from '@/components/ui/card/card'
 import { FilterBar } from '@/components/features/filter-bar/filter-bar'
 import { formatRelativeDate, cn } from '@/lib/utils'
-import type { Item, ItemStatus, ItemPriority } from '@/lib/types'
-
-// ─── Status Badge ─────────────────────────────────────────────────────────────
-
-const STATUS_STYLES: Record<ItemStatus, string> = {
-  pending:
-    'bg-[var(--color-status-pending-bg)] text-[var(--color-status-pending-text)]',
-  active:
-    'bg-[var(--color-status-active-bg)] text-[var(--color-status-active-text)]',
-  resolved:
-    'bg-[var(--color-status-resolved-bg)] text-[var(--color-status-resolved-text)]',
-}
+import type { Item, ItemPriority } from '@/lib/types'
 
 const PRIORITY_STYLES: Record<ItemPriority, string> = {
   high: 'text-[var(--color-priority-high)]',
   medium: 'text-[var(--color-priority-medium)]',
   low: 'text-[var(--color-text-muted)]',
-}
-
-function InlineStatusBadge({ status }: { status: ItemStatus }) {
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center rounded-[var(--radius-sm)] px-2 py-0.5 text-xs font-medium',
-        STATUS_STYLES[status]
-      )}
-    >
-      {status.charAt(0).toUpperCase() + status.slice(1)}
-    </span>
-  )
 }
 
 // ─── Item Card ────────────────────────────────────────────────────────────────
@@ -47,7 +23,9 @@ function ItemCard({ item }: { item: Item }) {
           <h3 className="text-sm font-semibold text-[var(--color-text-primary)] leading-snug">
             {item.title}
           </h3>
-          <InlineStatusBadge status={item.status} />
+          <span className="text-xs text-[var(--color-text-muted)]">
+            {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+          </span>
         </div>
 
         <p className="text-xs text-[var(--color-text-secondary)] line-clamp-2">

@@ -1,32 +1,39 @@
-'use client'
+"use client";
 
-import { useItemsStore } from '@/store/items-store'
-import { Chip } from '@/components/ui/chip/chip'
-import { Input } from '@/components/ui/input/input'
-import type { ItemStatus, ItemPriority } from '@/lib/types'
+import { useItemsStore } from "@/store/items-store";
+import { Chip } from "@/components/ui/chip/chip";
+import { Input } from "@/components/ui/input/input";
+import type { ItemStatus, ItemPriority } from "@/lib/types";
 
-const STATUS_OPTIONS: { label: string; value: ItemStatus | 'all' }[] = [
-  { label: 'All', value: 'all' },
-  { label: 'Active', value: 'active' },
-  { label: 'Pending', value: 'pending' },
-  { label: 'Resolved', value: 'resolved' },
-]
+const STATUS_OPTIONS: { label: string; value: ItemStatus | "all" }[] = [
+  { label: "All", value: "all" },
+  { label: "Active", value: "active" },
+  { label: "Pending", value: "pending" },
+  { label: "Resolved", value: "resolved" },
+];
 
-const PRIORITY_OPTIONS: { label: string; value: ItemPriority | 'all' }[] = [
-  { label: 'All', value: 'all' },
-  { label: 'High', value: 'high' },
-  { label: 'Medium', value: 'medium' },
-  { label: 'Low', value: 'low' },
-]
+const PRIORITY_OPTIONS: { label: string; value: ItemPriority | "all" }[] = [
+  { label: "All", value: "all" },
+  { label: "High", value: "high" },
+  { label: "Medium", value: "medium" },
+  { label: "Low", value: "low" },
+];
 
-// TODO: sort controls
+// TODO: add sort controls
 
 export function FilterBar() {
-  const { filters, setSearch, setStatusFilter, setPriorityFilter, resetFilters } =
-    useItemsStore()
+  const {
+    filters,
+    setSearch,
+    setStatusFilter,
+    setPriorityFilter,
+    resetFilters,
+  } = useItemsStore();
 
   const hasActiveFilters =
-    filters.search !== '' || filters.status !== 'all' || filters.priority !== 'all'
+    filters.search !== "" ||
+    filters.status !== "all" ||
+    filters.priority !== "all";
 
   return (
     <div className="flex flex-col gap-3">
@@ -34,7 +41,7 @@ export function FilterBar() {
         aria-label="Search items"
         placeholder="Search by title, description, or tag…"
         value={filters.search}
-        onChange={e => setSearch(e.target.value)}
+        onChange={(e) => setSearch(e.target.value)}
         inputSize="md"
         startAdornment={
           <svg
@@ -58,7 +65,7 @@ export function FilterBar() {
         <span className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide">
           Status
         </span>
-        {STATUS_OPTIONS.map(option => (
+        {STATUS_OPTIONS.map((option) => (
           <Chip
             key={option.value}
             label={option.label}
@@ -73,7 +80,7 @@ export function FilterBar() {
         <span className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide">
           Priority
         </span>
-        {PRIORITY_OPTIONS.map(option => (
+        {PRIORITY_OPTIONS.map((option) => (
           <Chip
             key={option.value}
             label={option.label}
@@ -94,5 +101,5 @@ export function FilterBar() {
         </button>
       )}
     </div>
-  )
+  );
 }
