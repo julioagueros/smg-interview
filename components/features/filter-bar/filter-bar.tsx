@@ -19,11 +19,7 @@ const PRIORITY_OPTIONS: { label: string; value: ItemPriority | 'all' }[] = [
   { label: 'Low', value: 'low' },
 ]
 
-// TODO: sort controls (Exercise B)
-// Add sort field and direction controls here.
-// The store already has sortField and sortDirection in FilterState.
-// Consider: should this be a button group, a <select>, or chips using the CVA pattern?
-// Should sort state live in the Zustand store, URL search params, or local component state?
+// TODO: sort controls
 
 export function FilterBar() {
   const { filters, setSearch, setStatusFilter, setPriorityFilter, resetFilters } =

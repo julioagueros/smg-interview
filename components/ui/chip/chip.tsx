@@ -54,14 +54,6 @@ export interface ChipProps
 
 /**
  * Chip — a toggleable filter pill.
- *
- * BUG (Exercise A #3): This component handles mouse clicks but is not keyboard
- * accessible. It is missing:
- *   - `role="button"` (so screen readers announce it as interactive)
- *   - `tabIndex={0}` (so keyboard users can focus it)
- *   - `onKeyDown` handler (so Enter/Space activates it)
- *
- * A user navigating with a keyboard cannot activate this chip.
  */
 const Chip = forwardRef<HTMLSpanElement, ChipProps>(
   ({ label, selected = false, onToggle, size, className, ...props }, ref) => {
@@ -71,9 +63,6 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
         className={cn(chipVariants({ selected, size }), className)}
         onClick={onToggle}
         aria-pressed={selected}
-        // Missing: role="button"
-        // Missing: tabIndex={0}
-        // Missing: onKeyDown handler for Enter/Space
         {...props}
       >
         {label}

@@ -29,21 +29,11 @@ describe('Chip', () => {
     expect(chip).toHaveClass('bg-[var(--color-primary)]')
   })
 
-  /**
-   * FAILING TEST — Exercise A #3
-   *
-   * This test documents the keyboard accessibility bug.
-   * The Chip component is not focusable or keyboard-activatable.
-   *
-   * To fix: add role="button", tabIndex={0}, and an onKeyDown handler.
-   */
   it('can be activated with the keyboard (Enter key)', async () => {
     const onToggle = jest.fn()
     render(<Chip label="Active" onToggle={onToggle} />)
 
     const chip = screen.getByText('Active')
-
-    // This will fail: the chip has no tabIndex so it cannot receive focus
     chip.focus()
     await userEvent.keyboard('{Enter}')
 

@@ -7,9 +7,6 @@ import type { Item, User } from './types'
  */
 export function filterByPermissions(items: Item[], userSourceIds: string[]): Item[] {
   return items.filter(item => {
-    // BUG: indexOf returns -1 when not found, 0 when found at index 0.
-    // Using > 0 (strictly greater) means items belonging to the FIRST permitted source
-    // are always excluded. Should be >= 0.
     return userSourceIds.indexOf(item.sourceId) > 0
   })
 }

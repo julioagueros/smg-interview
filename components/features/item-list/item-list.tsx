@@ -7,7 +7,7 @@ import { FilterBar } from '@/components/features/filter-bar/filter-bar'
 import { formatRelativeDate, cn } from '@/lib/utils'
 import type { Item, ItemStatus, ItemPriority } from '@/lib/types'
 
-// ─── Status Badge (inline — Exercise C asks candidates to extract this) ───────
+// ─── Status Badge ─────────────────────────────────────────────────────────────
 
 const STATUS_STYLES: Record<ItemStatus, string> = {
   pending:
@@ -114,14 +114,6 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
 
 // ─── Item List ────────────────────────────────────────────────────────────────
 
-/**
- * BUG (Exercise A #2): The `filteredItems` memo is missing `statusFilter` in its
- * dependency array. When the user changes the status filter chip, the store updates
- * correctly but this component does not re-derive the list — it shows stale results.
- *
- * The fix is to use the `selectFilteredItems` selector from the store (which reads
- * the full filter state) rather than maintaining a parallel local computation.
- */
 export function ItemList() {
   const { items, isLoading, error, filters, setItems, setLoading, setError } =
     useItemsStore()
@@ -145,12 +137,6 @@ export function ItemList() {
     fetchItems()
   }, [setItems, setLoading, setError])
 
-  // ── BUG: Missing statusFilter in dependency array ───────────────────────────
-  // This memo re-runs when `items` changes, but not when the status/priority
-  // filter changes. The displayed list will be stale after the first filter click.
-  //
-  // Correct fix: replace this with `selectFilteredItems(useItemsStore())` or
-  // use the Zustand selector pattern: useItemsStore(selectFilteredItems)
   const filteredItems = useMemo(() => {
     return items.filter(item => {
       if (filters.search) {
@@ -166,7 +152,7 @@ export function ItemList() {
       if (filters.priority !== 'all' && item.priority !== filters.priority) return false
       return true
     })
-  }, [items]) // BUG: missing filters.status, filters.priority, filters.search
+  }, [items])
 
   const hasActiveFilters =
     filters.search !== '' || filters.status !== 'all' || filters.priority !== 'all'

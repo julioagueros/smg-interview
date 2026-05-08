@@ -75,20 +75,7 @@ describe('ItemList', () => {
     expect(screen.getByTestId('filter-bar')).toBeInTheDocument()
   })
 
-  /**
-   * FAILING TEST — Exercise A #2
-   *
-   * This test documents the stale useMemo bug. Setting the status filter to 'active'
-   * updates the Zustand store, but the `filteredItems` memo in ItemList only has
-   * `[items]` as a dependency — so the displayed list is never re-derived.
-   *
-   * Expected behaviour: after setStatusFilter('active'), the pending item disappears.
-   * Actual behaviour (with bug): the pending item remains — the memo is stale.
-   *
-   * Fix: add `filters.status`, `filters.priority`, and `filters.search` to the
-   * dependency array, or replace the local memo with `useItemsStore(selectFilteredItems)`.
-   */
-  it('filters items by status when filter changes (currently broken — Exercise A #2)', async () => {
+  it('filters items by status when filter changes', async () => {
     const activeItem = {
       ...MOCK_ITEMS[0],
       id: 'test-active',
@@ -120,14 +107,10 @@ describe('ItemList', () => {
       expect(screen.getByText('Should Be Hidden')).toBeInTheDocument()
     })
 
-    // Apply status filter via the store — this is what the chip does
     act(() => {
       useItemsStore.getState().setStatusFilter('active')
     })
 
-    // Pending item should no longer be visible after filtering to 'active'
-    // This assertion FAILS with the bug (stale memo ignores filter change)
-    // and PASSES once the dependency array or selector is fixed
     await waitFor(() => {
       expect(screen.queryByText('Should Be Hidden')).not.toBeInTheDocument()
       expect(screen.getByText('Should Stay Visible')).toBeInTheDocument()

@@ -21,7 +21,7 @@ interface ItemsStoreActions {
   setStatusFilter: (status: ItemStatus | 'all') => void
   setPriorityFilter: (priority: ItemPriority | 'all') => void
   setSourceFilter: (sourceId: string | 'all') => void
-  // TODO: sort controls — add setSortField and setSortDirection here (Exercise B)
+  // TODO: sort controls
   // setSortField: (field: SortField) => void
   // setSortDirection: (direction: SortDirection) => void
   resetFilters: () => void
