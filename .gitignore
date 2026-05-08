@@ -1,0 +1,32 @@
+# Challenge documentation — interviewer eyes only, never exposed to candidates
+_challenge-docs/
+
+# Cursor
+.cursor/rules/codacy.mdc
+
+# Next.js
+.next/
+out/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+coverage/
+
+# SQLite database (auto-generated on first run — do not commit)
+interview.db
+interview.db-shm
+interview.db-wal
+
+# Misc
+.DS_Store
+.env*.local
+.env

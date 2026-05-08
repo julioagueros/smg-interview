@@ -1,0 +1,174 @@
+/*
+ * Design Token System — Two-Layer Architecture
+ * ─────────────────────────────────────────────
+ * Layer 1 (base scale): Raw values. Never used directly in components.
+ * Layer 2 (semantic): Maps base values to intent. Components use these.
+ *
+ * To add a new theme:
+ *   1. Add a [data-theme="your-theme"] block
+ *   2. Override the semantic tokens
+ *   Components do not need to change.
+ */
+
+/* ─── Layer 1: Base Scale ─────────────────────────────────────────────────── */
+
+:root {
+  /* Neutrals */
+  --scale-white: #ffffff;
+  --scale-gray-50: #f8fafc;
+  --scale-gray-100: #f1f5f9;
+  --scale-gray-200: #e2e8f0;
+  --scale-gray-300: #cbd5e1;
+  --scale-gray-400: #94a3b8;
+  --scale-gray-500: #64748b;
+  --scale-gray-600: #475569;
+  --scale-gray-700: #334155;
+  --scale-gray-800: #1e293b;
+  --scale-gray-900: #0f172a;
+
+  /* Brand */
+  --scale-indigo-50: #eef2ff;
+  --scale-indigo-100: #e0e7ff;
+  --scale-indigo-200: #c7d2fe;
+  --scale-indigo-500: #6366f1;
+  --scale-indigo-600: #4f46e5;
+  --scale-indigo-700: #4338ca;
+
+  /* Status */
+  --scale-amber-50: #fffbeb;
+  --scale-amber-500: #f59e0b;
+  --scale-amber-700: #b45309;
+  --scale-green-50: #f0fdf4;
+  --scale-green-500: #22c55e;
+  --scale-green-700: #15803d;
+  --scale-blue-50: #eff6ff;
+  --scale-blue-500: #3b82f6;
+  --scale-blue-700: #1d4ed8;
+  --scale-red-50: #fef2f2;
+  --scale-red-500: #ef4444;
+  --scale-red-700: #b91c1c;
+
+  /* Typography */
+  --scale-font-xs: 0.75rem;
+  --scale-font-sm: 0.875rem;
+  --scale-font-base: 1rem;
+  --scale-font-lg: 1.125rem;
+  --scale-font-xl: 1.25rem;
+  --scale-font-2xl: 1.5rem;
+
+  /* Spacing */
+  --scale-space-1: 0.25rem;
+  --scale-space-2: 0.5rem;
+  --scale-space-3: 0.75rem;
+  --scale-space-4: 1rem;
+  --scale-space-6: 1.5rem;
+  --scale-space-8: 2rem;
+  --scale-space-12: 3rem;
+
+  /* Radius */
+  --scale-radius-sm: 0.25rem;
+  --scale-radius-md: 0.375rem;
+  --scale-radius-lg: 0.5rem;
+  --scale-radius-xl: 0.75rem;
+  --scale-radius-full: 9999px;
+
+  /* Shadows */
+  --scale-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --scale-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --scale-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ─── Layer 2: Semantic Tokens — Light Theme (default) ───────────────────── */
+
+:root,
+[data-theme='light'] {
+  /* Surface */
+  --color-background: var(--scale-gray-50);
+  --color-surface: var(--scale-white);
+  --color-surface-raised: var(--scale-white);
+  --color-border: var(--scale-gray-200);
+  --color-border-strong: var(--scale-gray-300);
+
+  /* Text */
+  --color-text-primary: var(--scale-gray-900);
+  --color-text-secondary: var(--scale-gray-600);
+  --color-text-muted: var(--scale-gray-400);
+  --color-text-inverse: var(--scale-white);
+
+  /* Brand / Primary */
+  --color-primary: var(--scale-indigo-600);
+  --color-primary-hover: var(--scale-indigo-700);
+  --color-primary-subtle: var(--scale-indigo-50);
+  --color-primary-text: var(--scale-white);
+
+  /* Status — pending */
+  --color-status-pending: var(--scale-amber-500);
+  --color-status-pending-bg: var(--scale-amber-50);
+  --color-status-pending-text: var(--scale-amber-700);
+
+  /* Status — active */
+  --color-status-active: var(--scale-blue-500);
+  --color-status-active-bg: var(--scale-blue-50);
+  --color-status-active-text: var(--scale-blue-700);
+
+  /* Status — resolved */
+  --color-status-resolved: var(--scale-green-500);
+  --color-status-resolved-bg: var(--scale-green-50);
+  --color-status-resolved-text: var(--scale-green-700);
+
+  /* Priority */
+  --color-priority-high: var(--scale-red-500);
+  --color-priority-high-bg: var(--scale-red-50);
+  --color-priority-high-text: var(--scale-red-700);
+  --color-priority-medium: var(--scale-amber-500);
+  --color-priority-low: var(--scale-gray-400);
+
+  /* Danger */
+  --color-danger: var(--scale-red-500);
+  --color-danger-bg: var(--scale-red-50);
+
+  /* Misc */
+  --color-focus-ring: var(--scale-indigo-500);
+  --color-overlay: rgb(0 0 0 / 0.4);
+
+  /* Tokens for component usage */
+  --radius: var(--scale-radius-md);
+  --radius-sm: var(--scale-radius-sm);
+  --radius-lg: var(--scale-radius-lg);
+  --shadow-card: var(--scale-shadow-sm);
+  --shadow-raised: var(--scale-shadow-md);
+
+  /* Typography */
+  --font-sans: 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ─── Layer 2: Semantic Tokens — Dark Theme ───────────────────────────────── */
+
+[data-theme='dark'] {
+  --color-background: var(--scale-gray-900);
+  --color-surface: var(--scale-gray-800);
+  --color-surface-raised: var(--scale-gray-700);
+  --color-border: var(--scale-gray-700);
+  --color-border-strong: var(--scale-gray-600);
+
+  --color-text-primary: var(--scale-gray-50);
+  --color-text-secondary: var(--scale-gray-400);
+  --color-text-muted: var(--scale-gray-500);
+  --color-text-inverse: var(--scale-gray-900);
+
+  --color-primary: var(--scale-indigo-500);
+  --color-primary-hover: var(--scale-indigo-600);
+  --color-primary-subtle: rgb(99 102 241 / 0.15);
+  --color-primary-text: var(--scale-white);
+
+  --color-status-pending-bg: rgb(245 158 11 / 0.15);
+  --color-status-active-bg: rgb(59 130 246 / 0.15);
+  --color-status-resolved-bg: rgb(34 197 94 / 0.15);
+
+  --color-priority-high-bg: rgb(239 68 68 / 0.15);
+
+  --color-focus-ring: var(--scale-indigo-400);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-raised: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+}
