@@ -49,18 +49,12 @@ export async function GET(
 
 // ─── PUT /api/items/:id ───────────────────────────────────────────────────────
 
-export async function PUT(
-  _request: NextRequest,
-  _context: { params: Promise<{ id: string }> }
-) {
+export async function PUT() {
   return NextResponse.json({ error: 'Not implemented' }, { status: 501 })
 }
 
 // ─── DELETE /api/items/:id ────────────────────────────────────────────────────
 
-export async function DELETE(
-  _request: NextRequest,
-  _context: { params: Promise<{ id: string }> }
-) {
+export async function DELETE() {
   return NextResponse.json({ error: 'Not implemented' }, { status: 501 })
 }

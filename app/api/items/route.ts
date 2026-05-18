@@ -72,6 +72,6 @@ export async function GET(request: NextRequest) {
 
 // ─── POST /api/items ──────────────────────────────────────────────────────────
 
-export async function POST(_request: NextRequest) {
+export async function POST() {
   return NextResponse.json({ error: 'Not implemented' }, { status: 501 })
 }

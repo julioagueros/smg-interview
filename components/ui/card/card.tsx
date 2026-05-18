@@ -34,9 +34,9 @@ export interface CardProps
   extends HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {}
 
-export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {}
-export interface CardBodyProps extends HTMLAttributes<HTMLDivElement> {}
-export interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {}
+export type CardHeaderProps = HTMLAttributes<HTMLDivElement>
+export type CardBodyProps = HTMLAttributes<HTMLDivElement>
+export type CardFooterProps = HTMLAttributes<HTMLDivElement>
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 

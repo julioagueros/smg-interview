@@ -1,5 +1,4 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { ItemList } from './item-list'
 import { useItemsStore } from '@/store/items-store'
 import { MOCK_ITEMS } from '@/lib/mock-data'
